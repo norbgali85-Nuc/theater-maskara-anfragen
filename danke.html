@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danke für Ihre Nachricht! | Theater Maskara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinness-bg: #16070B;
+      --guinness-ruby: #280B13;
+      --guinness-ruby-glow: rgba(98, 22, 42, 0.36);
+      --guinness-card: #210A11;
+      --guinness-border: rgba(236, 226, 208, 0.16);
+
+      --foam-top: #EDE4D3;
+      --foam-bottom: #DFD4BF;
+      --foam-ink: #231216;
+      --foam-white: #F4ECE0;
+      --foam-sub: rgba(244, 236, 224, 0.82);
+
+      /* Eselein-Grün Farbschema (analog zu Schule & Börse) */
+      --eselein-main: #9AB800;
+      --eselein-btn: #7C9600;
+      --eselein-btn-hover: #647A00;
+      --eselein-surface: #F4F8E6;
+      --eselein-note-bg: #EAF3C8;
+      --eselein-border: #8FA900;
+      --eselein-ink: #1D2608;
+
+      --btn-main: #B22826;
+      --btn-hover: #8F1E1C;
+      --cream: #FFFFFF;
+      --ink: #1F2422;
+      --muted: #4E5451;
+      --white: #FFFFFF;
+
+      --radius: 20px;
+      --page-max: 980px;
+      --fs-body: 1rem;
+      --fs-small: 0.88rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--guinness-bg);
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% 0%, var(--guinness-ruby-glow) 0%, transparent 72%),
+        linear-gradient(180deg, var(--guinness-ruby) 0%, var(--guinness-bg) 52%, #110508 100%);
+      color: var(--foam-white);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      text-wrap: pretty;
+    }
+
+    h1, h2, h3, p { orphans: 2; widows: 2; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.22; font-weight: 700; text-wrap: balance; }
+
+    .nowrap-keep { white-space: nowrap; }
+
+    .container {
+      width: 100%;
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+
+    .enter-top {
+      background: linear-gradient(180deg, var(--foam-top) 0%, var(--foam-bottom) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 0 0 22px 22px;
+      padding: 0.95rem 1.25rem 1.05rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .enter-logo-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .enter-logo-img {
+      max-width: 340px;
+      max-height: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .danke-hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 1.65rem;
+    }
+
+    .danke-hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      color: var(--foam-white);
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .confirm-card {
+      background: var(--eselein-surface);
+      color: var(--eselein-ink);
+      border-radius: var(--radius);
+      padding: 1.85rem 1.45rem 2rem;
+      border: 2px solid var(--eselein-border);
+      border-top: 8px solid var(--eselein-main);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(154, 184, 0, 0.25);
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .confirm-card {
+        padding: 2.2rem 2.4rem 2.35rem;
+      }
+    }
+
+    .confirm-lead {
+      font-size: 1.08rem;
+      color: var(--eselein-ink);
+      max-width: 620px;
+      margin: 0 auto 1.15rem;
+    }
+
+    .confirm-lead strong {
+      font-weight: 700;
+      color: #121805;
+    }
+
+    .confirm-note {
+      background: var(--eselein-note-bg);
+      border: 1px solid rgba(124, 150, 0, 0.45);
+      border-left: 5px solid var(--eselein-btn);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.93rem;
+      color: var(--eselein-ink);
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+      text-align: left;
+    }
+
+    .confirm-note strong {
+      font-weight: 700;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-main {
+      min-height: 54px;
+      min-width: min(100%, 340px);
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.85rem;
+      background: var(--eselein-btn);
+      color: var(--white);
+      border: 2px solid var(--eselein-btn-hover);
+      box-shadow: 0 8px 20px rgba(100, 122, 0, 0.32);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-main:hover {
+      background: var(--eselein-btn-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 11px 24px rgba(100, 122, 0, 0.42);
+    }
+
+    .office-strip {
+      margin-top: 1.2rem;
+      background: var(--guinness-card);
+      border: 1px solid var(--guinness-border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      text-align: center;
+      font-size: var(--fs-small);
+      color: var(--foam-sub);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .office-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .office-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--eselein-main);
+      flex-shrink: 0;
+    }
+
+    .office-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .office-info {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    .office-title {
+      font-weight: 700;
+      color: var(--foam-white);
+    }
+
+    .office-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.65rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .office-strip a {
+      color: var(--foam-sub);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: none;
+    }
+    .office-strip a:hover {
+      color: var(--foam-white);
+      text-decoration: underline;
+    }
+
+    footer {
+      background: linear-gradient(180deg, var(--foam-top) 0%, var(--foam-bottom) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 20px 20px 0 0;
+      padding: 1.15rem 1rem 1.25rem;
+      text-align: center;
+      font-size: var(--fs-small);
+      color: var(--foam-ink);
+      margin-top: 1.75rem;
+      box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    footer a, footer button.footer-link-btn {
+      color: var(--foam-ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    footer a:hover, footer button.footer-link-btn:hover {
+      color: var(--eselein-btn-hover);
+      text-decoration: underline;
+    }
+
+    .legal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(8, 3, 5, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .legal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--eselein-surface);
+      color: var(--eselein-ink);
+      border-radius: 18px;
+      padding: 1.5rem;
+      border-top: 6px solid var(--eselein-main);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+    .legal-card h2 { color: var(--guinness-ruby); font-size: 1.35rem; margin-bottom: 0.65rem; }
+    .legal-card h3 { color: var(--eselein-ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
+    .legal-card p { font-size: var(--fs-small); line-height: 1.55; margin-bottom: 0.55rem; }
+    .legal-close {
+      margin-top: 1rem;
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--eselein-btn);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .legal-close:hover { background: var(--eselein-btn-hover); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="enter-top">
+      <a href="index.html" class="enter-logo-link" aria-label="Theater Maskara Start">
+        <img src="maskara-logo-frei-gleich.png" alt="Theater Maskara Logo" class="enter-logo-img" onerror="this.style.display='none'">
+      </a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="danke-hero">
+      <h1>Danke für Ihre Nachricht!</h1>
+    </section>
+
+    <section class="confirm-card" aria-live="polite">
+      <p class="confirm-lead">
+        Wir prüfen <strong>Ihre Anfrage</strong> und melden uns zeitnah <strong>persönlich bei Ihnen</strong>.
+      </p>
+
+      <div class="confirm-note">
+        <strong>Gut zu wissen:</strong> Falls sich bei Ihren Planungen kurzfristig etwas ändert oder Sie noch eine Ergänzung haben, genügt ein kurzer Anruf oder eine E-Mail.
+      </div>
+
+      <div class="confirm-actions">
+        <a href="schule.html" id="back-link" class="btn-main">Zurück zu Theater Maskara an Schulen →</a>
+      </div>
+    </section>
+
+    <div class="office-strip">
+      <div class="office-avatar-wrap">
+        <img src="norbert-profil.jpg" alt="Norbert Galiger" class="office-avatar" onerror="this.style.display='none'">
+      </div>
+      <div class="office-info">
+        <span class="office-title">Der direkte Weg ins Theaterbüro · Norbert Galiger</span>
+        <div class="office-channels">
+          <span><strong>Mo–Fr 9–14 Uhr</strong></span>
+          <span>·</span>
+          <a href="tel:+4985422415" class="nowrap-keep">08542 / 2415</a>
+          <span>·</span>
+          <a href="mailto:info@theater-maskara.de" class="nowrap-keep">info@theater-maskara.de</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="container">
+    <footer>
+      <p>
+        <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
+        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
+        <button type="button" class="footer-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+      </p>
+    </footer>
+  </div>
+
+  <div class="legal-modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="legal-card">
+      <h2 id="legal-title">Impressum &amp; Datenschutz</h2>
+      <h3>Angaben gemäß § 5 DDG</h3>
+      <p>
+        <strong>Theater Maskara GbR</strong><br>
+        Hintermarkt 9 · 94496 Ortenburg<br>
+        Telefon: <span class="nowrap-keep">08542 / 2415</span> · E-Mail: <span class="nowrap-keep">info@theater-maskara.de</span>
+      </p>
+      <p>
+        <strong>Vertretungsberechtigte Gesellschafter:</strong> Floris Kahlert, Stefan Knoll, Moise Schmidt, Heribert Haider
+      </p>
+      <h3>Redaktionelle &amp; technische Betreuung</h3>
+      <p>
+        Verantwortlich für Gestaltung, technische Umsetzung und Pflege dieses Webangebots im Rahmen der Büro- und Buchungsarbeit für die Theater Maskara GbR: Norbert Galiger.
+      </p>
+      <h3>Datenschutz &amp; Hosting</h3>
+      <p>
+        Beim Aufruf der Website werden technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt des Abrufs, Browserdaten) durch den Hosting-Anbieter verarbeitet, um den sicheren und zuverlässigen Betrieb der Seiten zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <p>
+        Wenn Sie über das Formular einen Termin oder Plätze anfragen oder einen Rückruf anfordern, werden Ihre Angaben (z. B. Name, Schule/Einrichtung/Gruppe, Ort, Kontaktdaten, Wunschtermine, Stückauswahl und Anmerkungen) zur Bearbeitung Ihrer Anfrage und Terminabstimmung verarbeitet (Rechtsgrundlage: Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Eine erteilte Erinnerung für das nächste Schuljahr erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) und ist jederzeit widerrufbar.
+      </p>
+      <p>
+        Die Formularübermittlung und Speicherung der Anfragen erfolgt über Netlify (Netlify, Inc.). Dabei kann eine Verarbeitung von Daten in den Vereinigten Staaten erfolgen; hierfür kommen geeignete Garantien nach Art. 46 DSGVO (insbesondere Standardvertragsklauseln bzw. Zertifizierungen nach dem EU-US Data Privacy Framework, soweit anwendbar) zum Einsatz. Eine Weitergabe an unbeteiligte Dritte findet nicht statt.
+      </p>
+      <p>
+        Anfragedaten werden gelöscht, sobald sie für die Bearbeitung und etwaige Rückfragen nicht mehr benötigt werden, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Erinnerungs-Vormerkungen für das nächste Schuljahr löschen wir nach erfolgter Erinnerung oder nach Ihrem Widerruf.
+      </p>
+      <h3>Cookies &amp; Technik</h3>
+      <p>
+        Wir setzen auf dieser Seite weder Werbe- oder Tracking-Cookies noch Analyse-Werkzeuge ein.
+      </p>
+      <h3>Schriftarten (Google Fonts)</h3>
+      <p>
+        Zur einheitlichen Darstellung von Überschriften und Texten nutzen wir externe Webfonts des Anbieters Google Ireland Limited (Google Fonts). Beim Aufruf einer Seite lädt Ihr Browser die benötigten Schriftarten von Servern von Google (fonts.googleapis.com / fonts.gstatic.com), wobei technisch bedingt Ihre IP-Adresse an Google übermittelt wird (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <h3>Ihre Rechte</h3>
+      <p>
+        Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten sowie auf Berichtigung, Löschung oder Einschränkung der Verarbeitung im Rahmen der gesetzlichen Vorschriften. Eine erteilte Erinnerung für das nächste Schuljahr können Sie jederzeit formlos widerrufen. Wenden Sie sich hierfür an <span class="nowrap-keep">info@theater-maskara.de</span> oder <span class="nowrap-keep">08542 / 2415</span>. Außerdem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu (in Bayern z. B. beim Bayerischen Landesamt für Datenschutzaufsicht).
+      </p>
+      <button type="button" class="legal-close" id="legal-close">Schließen</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var typ = (params.get('typ') || '').toLowerCase();
+      var backLink = document.getElementById('back-link');
+      if (backLink && (typ === 'weiherhaus' || typ === 'wh-rueckruf')) {
+        backLink.href = 'boerse.html';
+        backLink.textContent = 'Zurück zum Weiherhaus Theater →';
+      }
+
+      var modal = document.getElementById('legal-modal');
+      var closeBtn = document.getElementById('legal-close');
+
+      function openLegal() {
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeLegal() {
+        if (modal) modal.classList.add('hidden');
+      }
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-legal]')) {
+          e.preventDefault();
+          openLegal();
+        } else if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
+          closeLegal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLegal();
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLegal);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 5, 6]
